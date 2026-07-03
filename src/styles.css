@@ -167,18 +167,21 @@
   background: linear-gradient(90deg, transparent, var(--color-border), transparent);
 }
 
-@utility input-field {
-  display: block;
-  width: 100%;
-  border-radius: 0.375rem;
-  border: 1px solid var(--color-border);
-  background: var(--color-background);
-  padding: 0.55rem 0.75rem;
-  font-size: 0.875rem;
-  color: var(--color-foreground);
-  outline: none;
-  transition: border-color 150ms;
+@layer components {
+  .input-field {
+    display: block;
+    width: 100%;
+    border-radius: 0.375rem;
+    border: 1px solid var(--color-border);
+    background: var(--color-background);
+    padding: 0.55rem 0.75rem;
+    font-size: 0.875rem;
+    color: var(--color-foreground);
+    outline: none;
+    transition: border-color 150ms;
+  }
+  .input-field:focus {
+    border-color: var(--color-brand);
+  }
 }
-@utility input-field:focus {
-  border-color: var(--color-brand);
-}
+
