@@ -21,14 +21,14 @@ export const Route = createFileRoute("/_authenticated")({
   component: AdminShell,
 });
 
-const LINKS = [
+const LINKS: { to: string; label: string; icon: any; exact?: boolean }[] = [
   { to: "/admin", label: "Overview", icon: LayoutDashboard, exact: true },
   { to: "/admin/trainings", label: "Trainings", icon: GraduationCap },
   { to: "/admin/registrations", label: "Registrations", icon: Users },
   { to: "/admin/projects", label: "Projects", icon: FolderKanban },
   { to: "/admin/insights", label: "Insights", icon: Newspaper },
   { to: "/admin/messages", label: "Messages", icon: Mail },
-] as const;
+];
 
 function AdminShell() {
   const navigate = useNavigate();
