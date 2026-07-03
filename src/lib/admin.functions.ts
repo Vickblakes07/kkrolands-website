@@ -224,7 +224,7 @@ export const upsertPost = createServerFn({ method: "POST" })
   .handler(async ({ context, data }) => {
     await assertStaff(context.supabase, context.userId);
     const { id, ...rest } = data;
-    const payload: Record<string, unknown> = { ...rest };
+    const payload: any = { ...rest };
     if (rest.status === "published") payload.published_at = new Date().toISOString();
     const { error } = id
       ? await context.supabase.from("blog_posts").update(payload).eq("id", id)
