@@ -77,21 +77,46 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Lovable App" },
-      { name: "description", content: "Lovable Generated Project" },
-      { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Lovable App" },
-      { property: "og:description", content: "Lovable Generated Project" },
+      { title: "KkROLANDs Limited — Structural & Infrastructure Engineering Consultancy" },
+      {
+        name: "description",
+        content:
+          "KkROLANDs Limited delivers structural engineering, infrastructure consulting, project management and construction supervision that prioritise safety, performance and long-term value.",
+      },
+      { name: "author", content: "KkROLANDs Limited" },
+      { property: "og:site_name", content: "KkROLANDs Limited" },
+      { property: "og:title", content: "KkROLANDs Limited — Engineering Consultancy" },
+      {
+        property: "og:description",
+        content:
+          "Structural engineering, infrastructure, project management and construction supervision consultancy.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: "@Lovable" },
+      { name: "theme-color", content: "#0b1a3a" },
     ],
     links: [
+      { rel: "stylesheet", href: appCss },
+      { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
+      { rel: "preconnect", href: "https://fonts.googleapis.com" },
+      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
-        href: appCss,
+        href: "https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap",
       },
-      { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
+    ],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "Organization",
+          name: "KkROLANDs Limited",
+          description:
+            "Structural engineering, infrastructure, project management and construction consultancy.",
+          url: "/",
+        }),
+      },
     ],
   }),
   shellComponent: RootShell,
