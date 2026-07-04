@@ -12,8 +12,11 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as TrainingRouteImport } from './routes/training'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as ServicesRouteImport } from './routes/services'
+import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as ProjectsRouteImport } from './routes/projects'
+import { Route as LoginRouteImport } from './routes/login'
 import { Route as InsightsRouteImport } from './routes/insights'
+import { Route as ForgotPasswordRouteImport } from './routes/forgot-password'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as CareersRouteImport } from './routes/careers'
 import { Route as AuthRouteImport } from './routes/auth'
@@ -31,10 +34,13 @@ import { Route as InsightsSlugRouteImport } from './routes/insights.$slug'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated.admin'
 import { Route as AuthenticatedAdminIndexRouteImport } from './routes/_authenticated.admin.index'
 import { Route as AuthenticatedAdminTrainingsRouteImport } from './routes/_authenticated.admin.trainings'
+import { Route as AuthenticatedAdminSettingsRouteImport } from './routes/_authenticated.admin.settings'
 import { Route as AuthenticatedAdminRegistrationsRouteImport } from './routes/_authenticated.admin.registrations'
 import { Route as AuthenticatedAdminProjectsRouteImport } from './routes/_authenticated.admin.projects'
 import { Route as AuthenticatedAdminMessagesRouteImport } from './routes/_authenticated.admin.messages'
 import { Route as AuthenticatedAdminInsightsRouteImport } from './routes/_authenticated.admin.insights'
+import { Route as AuthenticatedAdminTrainingsNewRouteImport } from './routes/_authenticated.admin.trainings.new'
+import { Route as AuthenticatedAdminTrainingsEditIdRouteImport } from './routes/_authenticated.admin.trainings.edit.$id'
 
 const TrainingRoute = TrainingRouteImport.update({
   id: '/training',
@@ -51,14 +57,29 @@ const ServicesRoute = ServicesRouteImport.update({
   path: '/services',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ResetPasswordRoute = ResetPasswordRouteImport.update({
+  id: '/reset-password',
+  path: '/reset-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ProjectsRoute = ProjectsRouteImport.update({
   id: '/projects',
   path: '/projects',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const InsightsRoute = InsightsRouteImport.update({
   id: '/insights',
   path: '/insights',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ForgotPasswordRoute = ForgotPasswordRouteImport.update({
+  id: '/forgot-password',
+  path: '/forgot-password',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ContactRoute = ContactRouteImport.update({
@@ -146,6 +167,12 @@ const AuthenticatedAdminTrainingsRoute =
     path: '/trainings',
     getParentRoute: () => AuthenticatedAdminRoute,
   } as any)
+const AuthenticatedAdminSettingsRoute =
+  AuthenticatedAdminSettingsRouteImport.update({
+    id: '/settings',
+    path: '/settings',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
 const AuthenticatedAdminRegistrationsRoute =
   AuthenticatedAdminRegistrationsRouteImport.update({
     id: '/registrations',
@@ -170,6 +197,18 @@ const AuthenticatedAdminInsightsRoute =
     path: '/insights',
     getParentRoute: () => AuthenticatedAdminRoute,
   } as any)
+const AuthenticatedAdminTrainingsNewRoute =
+  AuthenticatedAdminTrainingsNewRouteImport.update({
+    id: '/new',
+    path: '/new',
+    getParentRoute: () => AuthenticatedAdminTrainingsRoute,
+  } as any)
+const AuthenticatedAdminTrainingsEditIdRoute =
+  AuthenticatedAdminTrainingsEditIdRouteImport.update({
+    id: '/edit/$id',
+    path: '/edit/$id',
+    getParentRoute: () => AuthenticatedAdminTrainingsRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -177,8 +216,11 @@ export interface FileRoutesByFullPath {
   '/auth': typeof AuthRoute
   '/careers': typeof CareersRoute
   '/contact': typeof ContactRoute
+  '/forgot-password': typeof ForgotPasswordRoute
   '/insights': typeof InsightsRouteWithChildren
+  '/login': typeof LoginRoute
   '/projects': typeof ProjectsRouteWithChildren
+  '/reset-password': typeof ResetPasswordRoute
   '/services': typeof ServicesRouteWithChildren
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/training': typeof TrainingRouteWithChildren
@@ -195,8 +237,11 @@ export interface FileRoutesByFullPath {
   '/admin/messages': typeof AuthenticatedAdminMessagesRoute
   '/admin/projects': typeof AuthenticatedAdminProjectsRoute
   '/admin/registrations': typeof AuthenticatedAdminRegistrationsRoute
-  '/admin/trainings': typeof AuthenticatedAdminTrainingsRoute
+  '/admin/settings': typeof AuthenticatedAdminSettingsRoute
+  '/admin/trainings': typeof AuthenticatedAdminTrainingsRouteWithChildren
   '/admin/': typeof AuthenticatedAdminIndexRoute
+  '/admin/trainings/new': typeof AuthenticatedAdminTrainingsNewRoute
+  '/admin/trainings/edit/$id': typeof AuthenticatedAdminTrainingsEditIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -204,6 +249,9 @@ export interface FileRoutesByTo {
   '/auth': typeof AuthRoute
   '/careers': typeof CareersRoute
   '/contact': typeof ContactRoute
+  '/forgot-password': typeof ForgotPasswordRoute
+  '/login': typeof LoginRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/insights/$slug': typeof InsightsSlugRoute
   '/projects/$slug': typeof ProjectsSlugRoute
@@ -217,8 +265,11 @@ export interface FileRoutesByTo {
   '/admin/messages': typeof AuthenticatedAdminMessagesRoute
   '/admin/projects': typeof AuthenticatedAdminProjectsRoute
   '/admin/registrations': typeof AuthenticatedAdminRegistrationsRoute
-  '/admin/trainings': typeof AuthenticatedAdminTrainingsRoute
+  '/admin/settings': typeof AuthenticatedAdminSettingsRoute
+  '/admin/trainings': typeof AuthenticatedAdminTrainingsRouteWithChildren
   '/admin': typeof AuthenticatedAdminIndexRoute
+  '/admin/trainings/new': typeof AuthenticatedAdminTrainingsNewRoute
+  '/admin/trainings/edit/$id': typeof AuthenticatedAdminTrainingsEditIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -228,8 +279,11 @@ export interface FileRoutesById {
   '/auth': typeof AuthRoute
   '/careers': typeof CareersRoute
   '/contact': typeof ContactRoute
+  '/forgot-password': typeof ForgotPasswordRoute
   '/insights': typeof InsightsRouteWithChildren
+  '/login': typeof LoginRoute
   '/projects': typeof ProjectsRouteWithChildren
+  '/reset-password': typeof ResetPasswordRoute
   '/services': typeof ServicesRouteWithChildren
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/training': typeof TrainingRouteWithChildren
@@ -246,8 +300,11 @@ export interface FileRoutesById {
   '/_authenticated/admin/messages': typeof AuthenticatedAdminMessagesRoute
   '/_authenticated/admin/projects': typeof AuthenticatedAdminProjectsRoute
   '/_authenticated/admin/registrations': typeof AuthenticatedAdminRegistrationsRoute
-  '/_authenticated/admin/trainings': typeof AuthenticatedAdminTrainingsRoute
+  '/_authenticated/admin/settings': typeof AuthenticatedAdminSettingsRoute
+  '/_authenticated/admin/trainings': typeof AuthenticatedAdminTrainingsRouteWithChildren
   '/_authenticated/admin/': typeof AuthenticatedAdminIndexRoute
+  '/_authenticated/admin/trainings/new': typeof AuthenticatedAdminTrainingsNewRoute
+  '/_authenticated/admin/trainings/edit/$id': typeof AuthenticatedAdminTrainingsEditIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -257,8 +314,11 @@ export interface FileRouteTypes {
     | '/auth'
     | '/careers'
     | '/contact'
+    | '/forgot-password'
     | '/insights'
+    | '/login'
     | '/projects'
+    | '/reset-password'
     | '/services'
     | '/sitemap.xml'
     | '/training'
@@ -275,8 +335,11 @@ export interface FileRouteTypes {
     | '/admin/messages'
     | '/admin/projects'
     | '/admin/registrations'
+    | '/admin/settings'
     | '/admin/trainings'
     | '/admin/'
+    | '/admin/trainings/new'
+    | '/admin/trainings/edit/$id'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -284,6 +347,9 @@ export interface FileRouteTypes {
     | '/auth'
     | '/careers'
     | '/contact'
+    | '/forgot-password'
+    | '/login'
+    | '/reset-password'
     | '/sitemap.xml'
     | '/insights/$slug'
     | '/projects/$slug'
@@ -297,8 +363,11 @@ export interface FileRouteTypes {
     | '/admin/messages'
     | '/admin/projects'
     | '/admin/registrations'
+    | '/admin/settings'
     | '/admin/trainings'
     | '/admin'
+    | '/admin/trainings/new'
+    | '/admin/trainings/edit/$id'
   id:
     | '__root__'
     | '/'
@@ -307,8 +376,11 @@ export interface FileRouteTypes {
     | '/auth'
     | '/careers'
     | '/contact'
+    | '/forgot-password'
     | '/insights'
+    | '/login'
     | '/projects'
+    | '/reset-password'
     | '/services'
     | '/sitemap.xml'
     | '/training'
@@ -325,8 +397,11 @@ export interface FileRouteTypes {
     | '/_authenticated/admin/messages'
     | '/_authenticated/admin/projects'
     | '/_authenticated/admin/registrations'
+    | '/_authenticated/admin/settings'
     | '/_authenticated/admin/trainings'
     | '/_authenticated/admin/'
+    | '/_authenticated/admin/trainings/new'
+    | '/_authenticated/admin/trainings/edit/$id'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -336,8 +411,11 @@ export interface RootRouteChildren {
   AuthRoute: typeof AuthRoute
   CareersRoute: typeof CareersRoute
   ContactRoute: typeof ContactRoute
+  ForgotPasswordRoute: typeof ForgotPasswordRoute
   InsightsRoute: typeof InsightsRouteWithChildren
+  LoginRoute: typeof LoginRoute
   ProjectsRoute: typeof ProjectsRouteWithChildren
+  ResetPasswordRoute: typeof ResetPasswordRoute
   ServicesRoute: typeof ServicesRouteWithChildren
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   TrainingRoute: typeof TrainingRouteWithChildren
@@ -366,6 +444,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ServicesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/reset-password': {
+      id: '/reset-password'
+      path: '/reset-password'
+      fullPath: '/reset-password'
+      preLoaderRoute: typeof ResetPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/projects': {
       id: '/projects'
       path: '/projects'
@@ -373,11 +458,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProjectsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/insights': {
       id: '/insights'
       path: '/insights'
       fullPath: '/insights'
       preLoaderRoute: typeof InsightsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/forgot-password': {
+      id: '/forgot-password'
+      path: '/forgot-password'
+      fullPath: '/forgot-password'
+      preLoaderRoute: typeof ForgotPasswordRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/contact': {
@@ -499,6 +598,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminTrainingsRouteImport
       parentRoute: typeof AuthenticatedAdminRoute
     }
+    '/_authenticated/admin/settings': {
+      id: '/_authenticated/admin/settings'
+      path: '/settings'
+      fullPath: '/admin/settings'
+      preLoaderRoute: typeof AuthenticatedAdminSettingsRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
     '/_authenticated/admin/registrations': {
       id: '/_authenticated/admin/registrations'
       path: '/registrations'
@@ -527,15 +633,47 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminInsightsRouteImport
       parentRoute: typeof AuthenticatedAdminRoute
     }
+    '/_authenticated/admin/trainings/new': {
+      id: '/_authenticated/admin/trainings/new'
+      path: '/new'
+      fullPath: '/admin/trainings/new'
+      preLoaderRoute: typeof AuthenticatedAdminTrainingsNewRouteImport
+      parentRoute: typeof AuthenticatedAdminTrainingsRoute
+    }
+    '/_authenticated/admin/trainings/edit/$id': {
+      id: '/_authenticated/admin/trainings/edit/$id'
+      path: '/edit/$id'
+      fullPath: '/admin/trainings/edit/$id'
+      preLoaderRoute: typeof AuthenticatedAdminTrainingsEditIdRouteImport
+      parentRoute: typeof AuthenticatedAdminTrainingsRoute
+    }
   }
 }
+
+interface AuthenticatedAdminTrainingsRouteChildren {
+  AuthenticatedAdminTrainingsNewRoute: typeof AuthenticatedAdminTrainingsNewRoute
+  AuthenticatedAdminTrainingsEditIdRoute: typeof AuthenticatedAdminTrainingsEditIdRoute
+}
+
+const AuthenticatedAdminTrainingsRouteChildren: AuthenticatedAdminTrainingsRouteChildren =
+  {
+    AuthenticatedAdminTrainingsNewRoute: AuthenticatedAdminTrainingsNewRoute,
+    AuthenticatedAdminTrainingsEditIdRoute:
+      AuthenticatedAdminTrainingsEditIdRoute,
+  }
+
+const AuthenticatedAdminTrainingsRouteWithChildren =
+  AuthenticatedAdminTrainingsRoute._addFileChildren(
+    AuthenticatedAdminTrainingsRouteChildren,
+  )
 
 interface AuthenticatedAdminRouteChildren {
   AuthenticatedAdminInsightsRoute: typeof AuthenticatedAdminInsightsRoute
   AuthenticatedAdminMessagesRoute: typeof AuthenticatedAdminMessagesRoute
   AuthenticatedAdminProjectsRoute: typeof AuthenticatedAdminProjectsRoute
   AuthenticatedAdminRegistrationsRoute: typeof AuthenticatedAdminRegistrationsRoute
-  AuthenticatedAdminTrainingsRoute: typeof AuthenticatedAdminTrainingsRoute
+  AuthenticatedAdminSettingsRoute: typeof AuthenticatedAdminSettingsRoute
+  AuthenticatedAdminTrainingsRoute: typeof AuthenticatedAdminTrainingsRouteWithChildren
   AuthenticatedAdminIndexRoute: typeof AuthenticatedAdminIndexRoute
 }
 
@@ -544,7 +682,9 @@ const AuthenticatedAdminRouteChildren: AuthenticatedAdminRouteChildren = {
   AuthenticatedAdminMessagesRoute: AuthenticatedAdminMessagesRoute,
   AuthenticatedAdminProjectsRoute: AuthenticatedAdminProjectsRoute,
   AuthenticatedAdminRegistrationsRoute: AuthenticatedAdminRegistrationsRoute,
-  AuthenticatedAdminTrainingsRoute: AuthenticatedAdminTrainingsRoute,
+  AuthenticatedAdminSettingsRoute: AuthenticatedAdminSettingsRoute,
+  AuthenticatedAdminTrainingsRoute:
+    AuthenticatedAdminTrainingsRouteWithChildren,
   AuthenticatedAdminIndexRoute: AuthenticatedAdminIndexRoute,
 }
 
@@ -626,8 +766,11 @@ const rootRouteChildren: RootRouteChildren = {
   AuthRoute: AuthRoute,
   CareersRoute: CareersRoute,
   ContactRoute: ContactRoute,
+  ForgotPasswordRoute: ForgotPasswordRoute,
   InsightsRoute: InsightsRouteWithChildren,
+  LoginRoute: LoginRoute,
   ProjectsRoute: ProjectsRouteWithChildren,
+  ResetPasswordRoute: ResetPasswordRoute,
   ServicesRoute: ServicesRouteWithChildren,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   TrainingRoute: TrainingRouteWithChildren,
@@ -635,13 +778,3 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
-
-import type { getRouter } from './router.tsx'
-import type { startInstance } from './start.ts'
-declare module '@tanstack/react-start' {
-  interface Register {
-    ssr: true
-    router: Awaited<ReturnType<typeof getRouter>>
-    config: Awaited<ReturnType<typeof startInstance.getOptions>>
-  }
-}

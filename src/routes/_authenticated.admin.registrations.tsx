@@ -12,6 +12,7 @@ function Page() {
   const list = useQuery({ queryKey: ["admin", "registrations"], queryFn: () => adminListRegistrations() });
   const [q, setQ] = useState("");
   const [filter, setFilter] = useState<"all" | "attended" | "pending">("all");
+  const [trainingId, setTrainingId] = useState<string>("all");
 
   const mut = useMutation({
     mutationFn: (v: { id: string; attended: boolean }) => markAttendance({ data: v }),
@@ -19,15 +20,24 @@ function Page() {
     onError: (e: any) => toast.error(e.message),
   });
 
+  const trainings = useMemo(() => {
+    const map = new Map<string, string>();
+    (list.data ?? []).forEach((r: any) => {
+      if (r.training_id && r.trainings?.title) map.set(r.training_id, r.trainings.title);
+    });
+    return Array.from(map, ([id, title]) => ({ id, title }));
+  }, [list.data]);
+
   const rows = useMemo(() => {
     const all = list.data ?? [];
     return all.filter((r: any) => {
       const s = `${r.full_name} ${r.email} ${r.company} ${r.trainings?.title}`.toLowerCase();
       const matchQ = !q || s.includes(q.toLowerCase());
       const matchF = filter === "all" || (filter === "attended" ? r.attended : !r.attended);
-      return matchQ && matchF;
+      const matchT = trainingId === "all" || r.training_id === trainingId;
+      return matchQ && matchF && matchT;
     });
-  }, [list.data, q, filter]);
+  }, [list.data, q, filter, trainingId]);
 
   function exportCsv() {
     const header = ["Full name", "Email", "Phone", "Company", "Position", "Training", "Attended", "Registered"];
@@ -58,6 +68,12 @@ function Page() {
             <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
             <input placeholder="Search" value={q} onChange={(e) => setQ(e.target.value)} className="rounded-md border border-border bg-card py-2 pl-9 pr-3 text-sm" />
           </div>
+          <select value={trainingId} onChange={(e) => setTrainingId(e.target.value)} className="rounded-md border border-border bg-card px-3 py-2 text-sm">
+            <option value="all">All trainings</option>
+            {trainings.map((t) => (
+              <option key={t.id} value={t.id}>{t.title}</option>
+            ))}
+          </select>
           <select value={filter} onChange={(e) => setFilter(e.target.value as any)} className="rounded-md border border-border bg-card px-3 py-2 text-sm">
             <option value="all">All</option>
             <option value="attended">Attended</option>

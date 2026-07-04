@@ -8,6 +8,7 @@ import {
   FolderKanban,
   Newspaper,
   Mail,
+  Settings,
   LogOut,
 } from "lucide-react";
 
@@ -22,12 +23,13 @@ export const Route = createFileRoute("/_authenticated")({
 });
 
 const LINKS: { to: string; label: string; icon: any; exact?: boolean }[] = [
-  { to: "/admin", label: "Overview", icon: LayoutDashboard, exact: true },
+  { to: "/admin", label: "Dashboard", icon: LayoutDashboard, exact: true },
   { to: "/admin/trainings", label: "Trainings", icon: GraduationCap },
   { to: "/admin/registrations", label: "Registrations", icon: Users },
   { to: "/admin/projects", label: "Projects", icon: FolderKanban },
-  { to: "/admin/insights", label: "Insights", icon: Newspaper },
+  { to: "/admin/insights", label: "Blog", icon: Newspaper },
   { to: "/admin/messages", label: "Messages", icon: Mail },
+  { to: "/admin/settings", label: "Settings", icon: Settings },
 ];
 
 function AdminShell() {
