@@ -39,6 +39,7 @@ import { Route as AuthenticatedAdminRegistrationsRouteImport } from './routes/_a
 import { Route as AuthenticatedAdminProjectsRouteImport } from './routes/_authenticated.admin.projects'
 import { Route as AuthenticatedAdminMessagesRouteImport } from './routes/_authenticated.admin.messages'
 import { Route as AuthenticatedAdminInsightsRouteImport } from './routes/_authenticated.admin.insights'
+import { Route as AuthenticatedAdminDownloadsRouteImport } from './routes/_authenticated.admin.downloads'
 import { Route as AuthenticatedAdminTrainingsNewRouteImport } from './routes/_authenticated.admin.trainings.new'
 import { Route as AuthenticatedAdminTrainingsEditIdRouteImport } from './routes/_authenticated.admin.trainings.edit.$id'
 
@@ -197,6 +198,12 @@ const AuthenticatedAdminInsightsRoute =
     path: '/insights',
     getParentRoute: () => AuthenticatedAdminRoute,
   } as any)
+const AuthenticatedAdminDownloadsRoute =
+  AuthenticatedAdminDownloadsRouteImport.update({
+    id: '/downloads',
+    path: '/downloads',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
 const AuthenticatedAdminTrainingsNewRoute =
   AuthenticatedAdminTrainingsNewRouteImport.update({
     id: '/new',
@@ -233,6 +240,7 @@ export interface FileRoutesByFullPath {
   '/projects/': typeof ProjectsIndexRoute
   '/services/': typeof ServicesIndexRoute
   '/training/': typeof TrainingIndexRoute
+  '/admin/downloads': typeof AuthenticatedAdminDownloadsRoute
   '/admin/insights': typeof AuthenticatedAdminInsightsRoute
   '/admin/messages': typeof AuthenticatedAdminMessagesRoute
   '/admin/projects': typeof AuthenticatedAdminProjectsRoute
@@ -261,6 +269,7 @@ export interface FileRoutesByTo {
   '/projects': typeof ProjectsIndexRoute
   '/services': typeof ServicesIndexRoute
   '/training': typeof TrainingIndexRoute
+  '/admin/downloads': typeof AuthenticatedAdminDownloadsRoute
   '/admin/insights': typeof AuthenticatedAdminInsightsRoute
   '/admin/messages': typeof AuthenticatedAdminMessagesRoute
   '/admin/projects': typeof AuthenticatedAdminProjectsRoute
@@ -296,6 +305,7 @@ export interface FileRoutesById {
   '/projects/': typeof ProjectsIndexRoute
   '/services/': typeof ServicesIndexRoute
   '/training/': typeof TrainingIndexRoute
+  '/_authenticated/admin/downloads': typeof AuthenticatedAdminDownloadsRoute
   '/_authenticated/admin/insights': typeof AuthenticatedAdminInsightsRoute
   '/_authenticated/admin/messages': typeof AuthenticatedAdminMessagesRoute
   '/_authenticated/admin/projects': typeof AuthenticatedAdminProjectsRoute
@@ -331,6 +341,7 @@ export interface FileRouteTypes {
     | '/projects/'
     | '/services/'
     | '/training/'
+    | '/admin/downloads'
     | '/admin/insights'
     | '/admin/messages'
     | '/admin/projects'
@@ -359,6 +370,7 @@ export interface FileRouteTypes {
     | '/projects'
     | '/services'
     | '/training'
+    | '/admin/downloads'
     | '/admin/insights'
     | '/admin/messages'
     | '/admin/projects'
@@ -393,6 +405,7 @@ export interface FileRouteTypes {
     | '/projects/'
     | '/services/'
     | '/training/'
+    | '/_authenticated/admin/downloads'
     | '/_authenticated/admin/insights'
     | '/_authenticated/admin/messages'
     | '/_authenticated/admin/projects'
@@ -633,6 +646,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminInsightsRouteImport
       parentRoute: typeof AuthenticatedAdminRoute
     }
+    '/_authenticated/admin/downloads': {
+      id: '/_authenticated/admin/downloads'
+      path: '/downloads'
+      fullPath: '/admin/downloads'
+      preLoaderRoute: typeof AuthenticatedAdminDownloadsRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
     '/_authenticated/admin/trainings/new': {
       id: '/_authenticated/admin/trainings/new'
       path: '/new'
@@ -668,6 +688,7 @@ const AuthenticatedAdminTrainingsRouteWithChildren =
   )
 
 interface AuthenticatedAdminRouteChildren {
+  AuthenticatedAdminDownloadsRoute: typeof AuthenticatedAdminDownloadsRoute
   AuthenticatedAdminInsightsRoute: typeof AuthenticatedAdminInsightsRoute
   AuthenticatedAdminMessagesRoute: typeof AuthenticatedAdminMessagesRoute
   AuthenticatedAdminProjectsRoute: typeof AuthenticatedAdminProjectsRoute
@@ -678,6 +699,7 @@ interface AuthenticatedAdminRouteChildren {
 }
 
 const AuthenticatedAdminRouteChildren: AuthenticatedAdminRouteChildren = {
+  AuthenticatedAdminDownloadsRoute: AuthenticatedAdminDownloadsRoute,
   AuthenticatedAdminInsightsRoute: AuthenticatedAdminInsightsRoute,
   AuthenticatedAdminMessagesRoute: AuthenticatedAdminMessagesRoute,
   AuthenticatedAdminProjectsRoute: AuthenticatedAdminProjectsRoute,

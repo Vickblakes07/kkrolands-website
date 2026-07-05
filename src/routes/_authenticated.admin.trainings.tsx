@@ -8,6 +8,7 @@ import {
   deleteTraining,
 } from "@/lib/admin.functions";
 import { Pencil, Plus, Trash2 } from "lucide-react";
+import { FileUpload } from "@/components/file-upload";
 
 export const Route = createFileRoute("/_authenticated/admin/trainings")({ component: Page });
 
