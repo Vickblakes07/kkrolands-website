@@ -123,8 +123,12 @@ function Page() {
               <F label="End date"><input type="date" className="input-field" value={editing.end_date ?? ""} onChange={(e) => setEditing({ ...editing, end_date: e.target.value })} /></F>
               <F label="Location"><input className="input-field" value={editing.location ?? ""} onChange={(e) => setEditing({ ...editing, location: e.target.value })} /></F>
               <F label="Price label"><input className="input-field" value={editing.price_label ?? ""} onChange={(e) => setEditing({ ...editing, price_label: e.target.value })} /></F>
-              <F label="Cover image URL" full><input className="input-field" value={editing.cover_image ?? ""} onChange={(e) => setEditing({ ...editing, cover_image: e.target.value })} /></F>
-              <F label="Brochure URL" full><input className="input-field" value={editing.brochure_url ?? ""} onChange={(e) => setEditing({ ...editing, brochure_url: e.target.value })} /></F>
+              <F label="Cover image" full>
+                <FileUpload bucket="media" accept="image/*" value={editing.cover_image ?? ""} onChange={(url) => setEditing({ ...editing!, cover_image: url })} label="Upload cover image" />
+              </F>
+              <F label="Brochure (PDF)" full>
+                <FileUpload bucket="resources" accept="application/pdf,.pdf,.doc,.docx" value={editing.brochure_url ?? ""} onChange={(url) => setEditing({ ...editing!, brochure_url: url })} label="Upload brochure" />
+              </F>
             </div>
             <div className="mt-6 flex justify-end gap-2">
               <button onClick={() => setEditing(null)} className="rounded-md border border-border px-4 py-2 text-sm">Cancel</button>
