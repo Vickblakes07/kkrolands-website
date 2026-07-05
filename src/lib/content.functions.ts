@@ -188,3 +188,18 @@ export const submitApplication = createServerFn({ method: "POST" })
     if (error) throw new Error(error.message);
     return { ok: true };
   });
+
+export const listDownloads = createServerFn({ method: "GET" })
+  .inputValidator((d) => z.object({ training_id: z.string().uuid().optional() }).parse(d ?? {}))
+  .handler(async ({ data }) => {
+    const { getPublicSupabase } = await import("./supabase-public.server");
+    const supabase = getPublicSupabase();
+    let q = supabase
+      .from("downloads")
+      .select("id,title,category,description,file_url,file_name,file_size,training_id,created_at")
+      .order("created_at", { ascending: false });
+    if (data.training_id) q = q.eq("training_id", data.training_id);
+    const { data: rows, error } = await q;
+    if (error) throw new Error(error.message);
+    return rows ?? [];
+  });

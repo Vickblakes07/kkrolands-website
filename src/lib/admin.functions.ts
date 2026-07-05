@@ -310,3 +310,58 @@ export const setUserRole = createServerFn({ method: "POST" })
     }
     return { ok: true };
   });
+
+// ---------- Downloads / student materials ----------
+export const adminListDownloads = createServerFn({ method: "GET" })
+  .middleware([requireSupabaseAuth])
+  .handler(async ({ context }) => {
+    await assertStaff(context.supabase, context.userId);
+    const { data, error } = await context.supabase
+      .from("downloads")
+      .select("*, trainings(title,slug)")
+      .order("created_at", { ascending: false });
+    if (error) throw new Error(error.message);
+    return data ?? [];
+  });
+
+const downloadInput = z.object({
+  id: z.string().uuid().optional(),
+  title: z.string().trim().min(2).max(200),
+  category: z.string().trim().max(80).optional().nullable(),
+  description: z.string().trim().max(2000).optional().nullable(),
+  file_url: z.string().trim().url().max(1000),
+  file_name: z.string().trim().max(300).optional().nullable(),
+  file_size: z.number().int().nonnegative().optional().nullable(),
+  storage_path: z.string().trim().max(500).optional().nullable(),
+  training_id: z.string().uuid().optional().nullable(),
+});
+
+export const upsertDownload = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((d) => downloadInput.parse(d))
+  .handler(async ({ context, data }) => {
+    await assertStaff(context.supabase, context.userId);
+    const { id, ...rest } = data;
+    const { error } = id
+      ? await context.supabase.from("downloads").update(rest).eq("id", id)
+      : await context.supabase.from("downloads").insert(rest);
+    if (error) throw new Error(error.message);
+    return { ok: true };
+  });
+
+export const deleteDownload = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((d) => z.object({ id: z.string().uuid() }).parse(d))
+  .handler(async ({ context, data }) => {
+    await assertStaff(context.supabase, context.userId);
+    const row = await context.supabase.from("downloads").select("storage_path").eq("id", data.id).maybeSingle();
+    const { error } = await context.supabase.from("downloads").delete().eq("id", data.id);
+    if (error) throw new Error(error.message);
+    const path = row.data?.storage_path;
+    if (path) {
+      const bucket = path.startsWith("resources/") ? "resources" : "media";
+      const key = path.replace(/^(resources|media)\//, "");
+      await context.supabase.storage.from(bucket).remove([key]).catch(() => {});
+    }
+    return { ok: true };
+  });

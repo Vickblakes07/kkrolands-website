@@ -10,6 +10,7 @@ import {
   Mail,
   Settings,
   LogOut,
+  Download,
 } from "lucide-react";
 
 export const Route = createFileRoute("/_authenticated")({
@@ -26,6 +27,7 @@ const LINKS: { to: string; label: string; icon: any; exact?: boolean }[] = [
   { to: "/admin", label: "Dashboard", icon: LayoutDashboard, exact: true },
   { to: "/admin/trainings", label: "Trainings", icon: GraduationCap },
   { to: "/admin/registrations", label: "Registrations", icon: Users },
+  { to: "/admin/downloads", label: "Downloads", icon: Download },
   { to: "/admin/projects", label: "Projects", icon: FolderKanban },
   { to: "/admin/insights", label: "Blog", icon: Newspaper },
   { to: "/admin/messages", label: "Messages", icon: Mail },

@@ -4,6 +4,7 @@ import { useState } from "react";
 import { toast } from "sonner";
 import { adminListPosts, upsertPost, deletePost } from "@/lib/admin.functions";
 import { Pencil, Plus, Trash2 } from "lucide-react";
+import { FileUpload } from "@/components/file-upload";
 
 export const Route = createFileRoute("/_authenticated/admin/insights")({ component: Page });
 
@@ -98,7 +99,9 @@ function Page() {
               </F>
               <F label="Title" full><input className="input-field" value={editing.title} onChange={(e) => setEditing({ ...editing, title: e.target.value })} /></F>
               <F label="Category"><input className="input-field" value={editing.category ?? ""} onChange={(e) => setEditing({ ...editing, category: e.target.value })} /></F>
-              <F label="Cover image URL"><input className="input-field" value={editing.cover_image ?? ""} onChange={(e) => setEditing({ ...editing, cover_image: e.target.value })} /></F>
+              <F label="Cover image">
+                <FileUpload bucket="media" accept="image/*" value={editing.cover_image ?? ""} onChange={(url) => setEditing({ ...editing!, cover_image: url })} label="Upload cover image" />
+              </F>
               <F label="Excerpt" full><textarea rows={2} className="input-field" value={editing.excerpt ?? ""} onChange={(e) => setEditing({ ...editing, excerpt: e.target.value })} /></F>
               <F label="Body (markdown / plain text)" full><textarea rows={12} className="input-field" value={editing.body ?? ""} onChange={(e) => setEditing({ ...editing, body: e.target.value })} /></F>
             </div>

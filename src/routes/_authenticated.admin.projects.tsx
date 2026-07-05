@@ -4,6 +4,7 @@ import { useState } from "react";
 import { toast } from "sonner";
 import { adminListProjects, upsertProject, deleteProject } from "@/lib/admin.functions";
 import { Pencil, Plus, Trash2 } from "lucide-react";
+import { FileUpload } from "@/components/file-upload";
 
 export const Route = createFileRoute("/_authenticated/admin/projects")({ component: Page });
 
@@ -106,7 +107,9 @@ function Page() {
               <F label="Location"><input className="input-field" value={editing.location} onChange={(e) => setEditing({ ...editing, location: e.target.value })} /></F>
               <F label="Year"><input type="number" className="input-field" value={editing.year ?? ""} onChange={(e) => setEditing({ ...editing, year: parseInt(e.target.value || "0") })} /></F>
               <F label="Client"><input className="input-field" value={editing.client ?? ""} onChange={(e) => setEditing({ ...editing, client: e.target.value })} /></F>
-              <F label="Cover image URL" full><input className="input-field" value={editing.cover_image ?? ""} onChange={(e) => setEditing({ ...editing, cover_image: e.target.value })} /></F>
+              <F label="Cover image" full>
+                <FileUpload bucket="media" accept="image/*" value={editing.cover_image ?? ""} onChange={(url) => setEditing({ ...editing!, cover_image: url })} label="Upload cover image" />
+              </F>
               <F label="Services (comma separated)" full>
                 <input className="input-field" value={(editing.services ?? []).join(", ")} onChange={(e) => setEditing({ ...editing, services: e.target.value.split(",").map((s) => s.trim()).filter(Boolean) })} />
               </F>
