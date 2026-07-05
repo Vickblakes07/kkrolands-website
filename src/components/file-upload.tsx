@@ -23,7 +23,8 @@ export function FileUpload({ value, onChange, bucket, accept, label = "Upload fi
     setBusy(true);
     try {
       const ext = file.name.split(".").pop() ?? "bin";
-      const path = `${bucket}/${crypto.randomUUID()}.${ext}`;
+      const key = `${crypto.randomUUID()}.${ext}`;
+      const path = `${bucket}/${key}`;
       const { error: upErr } = await supabase.storage.from(bucket).upload(path, file, {
         cacheControl: "31536000",
         upsert: false,
