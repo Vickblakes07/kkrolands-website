@@ -96,25 +96,48 @@ export type Database = {
         Row: {
           category: string | null
           created_at: string
+          description: string | null
+          file_name: string | null
+          file_size: number | null
           file_url: string
           id: string
+          storage_path: string | null
           title: string
+          training_id: string | null
         }
         Insert: {
           category?: string | null
           created_at?: string
+          description?: string | null
+          file_name?: string | null
+          file_size?: number | null
           file_url: string
           id?: string
+          storage_path?: string | null
           title: string
+          training_id?: string | null
         }
         Update: {
           category?: string | null
           created_at?: string
+          description?: string | null
+          file_name?: string | null
+          file_size?: number | null
           file_url?: string
           id?: string
+          storage_path?: string | null
           title?: string
+          training_id?: string | null
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "downloads_training_id_fkey"
+            columns: ["training_id"]
+            isOneToOne: false
+            referencedRelation: "trainings"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       job_applications: {
         Row: {
