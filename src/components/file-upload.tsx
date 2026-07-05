@@ -25,14 +25,14 @@ export function FileUpload({ value, onChange, bucket, accept, label = "Upload fi
       const ext = file.name.split(".").pop() ?? "bin";
       const key = `${crypto.randomUUID()}.${ext}`;
       const path = `${bucket}/${key}`;
-      const { error: upErr } = await supabase.storage.from(bucket).upload(path, file, {
+      const { error: upErr } = await supabase.storage.from(bucket).upload(key, file, {
         cacheControl: "31536000",
         upsert: false,
         contentType: file.type || undefined,
       });
       if (upErr) throw upErr;
       const { data: signed, error: signErr } = await supabase
-        .storage.from(bucket).createSignedUrl(path, expiresIn);
+        .storage.from(bucket).createSignedUrl(key, expiresIn);
       if (signErr) throw signErr;
       onChange(signed.signedUrl, { name: file.name, size: file.size, path });
       toast.success("Uploaded");
