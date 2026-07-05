@@ -4,6 +4,7 @@ import { useState } from "react";
 import { toast } from "sonner";
 import { adminListPosts, upsertPost, deletePost } from "@/lib/admin.functions";
 import { Pencil, Plus, Trash2 } from "lucide-react";
+import { FileUpload } from "@/components/file-upload";
 
 export const Route = createFileRoute("/_authenticated/admin/insights")({ component: Page });
 
