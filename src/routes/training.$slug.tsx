@@ -85,9 +85,41 @@ function TrainingDetail() {
               {t.description}
             </div>
             {t.brochure_url && (
-              <a href={t.brochure_url} className="inline-flex items-center gap-2 rounded-md border border-border px-4 py-2 text-sm text-brand hover:border-brand">
+              <a href={t.brochure_url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-md border border-border px-4 py-2 text-sm text-brand hover:border-brand">
                 <FileDown size={14} /> Download brochure
               </a>
+            )}
+
+            {materials.data && materials.data.length > 0 && (
+              <div className="mt-8 rounded-xl border border-border bg-card p-6">
+                <h3 className="font-display text-xl text-brand">Course materials</h3>
+                <p className="mt-1 text-sm text-muted-foreground">Download the resources shared for this programme.</p>
+                <ul className="mt-4 divide-y divide-border">
+                  {materials.data.map((m: any) => (
+                    <li key={m.id} className="flex items-center gap-3 py-3">
+                      <div className="flex h-10 w-10 items-center justify-center rounded bg-secondary text-muted-foreground">
+                        <FileDown size={16} />
+                      </div>
+                      <div className="min-w-0 flex-1">
+                        <div className="truncate text-sm font-medium">{m.title}</div>
+                        {m.description && <div className="text-xs text-muted-foreground">{m.description}</div>}
+                        <div className="text-xs text-muted-foreground">
+                          {m.category ? `${m.category} · ` : ""}{fmtSize(m.file_size)}
+                        </div>
+                      </div>
+                      <a
+                        href={m.file_url}
+                        target="_blank"
+                        rel="noreferrer"
+                        download={m.file_name ?? undefined}
+                        className="inline-flex items-center gap-1 rounded-md bg-brand px-3 py-1.5 text-xs font-medium text-brand-foreground"
+                      >
+                        <FileDown size={12} /> Download
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             )}
           </div>
 
