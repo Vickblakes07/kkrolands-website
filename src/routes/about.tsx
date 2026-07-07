@@ -1,18 +1,13 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
 import about from "@/assets/about-infrastructure.jpg";
 import { Section, PageHeader } from "@/components/section";
 import { CERTIFICATIONS } from "@/lib/site";
-import { listTeam } from "@/lib/content.functions";
-
-const teamQO = queryOptions({ queryKey: ["team"], queryFn: () => listTeam() });
 
 export const Route = createFileRoute("/about")({
-  loader: ({ context }) => context.queryClient.ensureQueryData(teamQO),
   head: () => ({
     meta: [
       { title: "About KkROLANDs Limited — Engineering Consultancy" },
-      { name: "description", content: "Our vision, mission, engineering philosophy and leadership team." },
+      { name: "description", content: "Our vision, mission and engineering philosophy." },
       { property: "og:title", content: "About KkROLANDs Limited" },
       { property: "og:url", content: "/about" },
     ],
@@ -22,7 +17,6 @@ export const Route = createFileRoute("/about")({
 });
 
 function AboutPage() {
-  const { data: team } = useSuspenseQuery(teamQO);
   return (
     <>
       <PageHeader
@@ -52,8 +46,8 @@ function AboutPage() {
       <Section eyebrow="Our compass" title="Vision, mission and philosophy.">
         <div className="grid gap-6 md:grid-cols-3">
           {[
-            { h: "Vision", b: "To be the most trusted engineering consultancy in Africa — synonymous with safety, integrity and long-term value." },
-            { h: "Mission", b: "We deliver code-compliant, buildable and durable engineering solutions that empower our clients to build with confidence." },
+            { h: "Vision", b: "To be Nigeria's leading structural engineering consultancy for tall-building design and construction management, renowned for engineering innovation, technical excellence, and uncompromising structural integrity." },
+            { h: "Mission", b: "Our mission is to deliver innovative and dependable structural engineering and construction management solutions that exceed our clients' expectations. We leverage advanced engineering analysis, modern design technologies, technical expertise, and industry best practices to design and deliver safe, efficient, resilient, and economically viable structures that create lasting value for our clients and society." },
             { h: "Philosophy", b: "Engineering excellence is a discipline. We combine first-principles rigour, modern digital delivery and unwavering integrity on every project." },
           ].map((c) => (
             <div key={c.h} className="rounded-xl border border-border bg-card p-8">
@@ -81,20 +75,6 @@ function AboutPage() {
         </ol>
       </Section>
 
-      <Section eyebrow="Leadership team" title="The people behind the work.">
-        <div className="grid gap-8 md:grid-cols-4">
-          {team.map((m) => (
-            <div key={m.id} className="text-center">
-              {m.photo_url && (
-                <img src={m.photo_url} alt={m.name} loading="lazy" className="mx-auto h-40 w-40 rounded-full object-cover" />
-              )}
-              <h3 className="mt-4 font-display text-lg text-brand">{m.name}</h3>
-              <p className="text-sm text-muted-foreground">{m.role}</p>
-              {m.bio && <p className="mt-3 text-sm text-muted-foreground">{m.bio}</p>}
-            </div>
-          ))}
-        </div>
-      </Section>
 
       <Section eyebrow="Certifications" title="Credentials that back the work.">
         <ul className="flex flex-wrap gap-3">

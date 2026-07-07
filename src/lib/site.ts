@@ -4,17 +4,17 @@ export const COMPANY = {
   tagline: "Engineering Confidence Into Every Structure",
   description:
     "KkROLANDs Limited delivers structural engineering, infrastructure consulting, project management and construction supervision services that prioritise safety, performance and long-term value.",
-  email: "info@kkrolands.com",
-  phone: "+234 800 000 0000",
-  whatsapp: "2348000000000",
+  email: "mail@kkrolands.com",
+  phone: "+234 8141156143",
+  whatsapp: "+234 8141156143",
   address: {
-    line1: "Plot 12, Engineering Way",
+    line1: "2 Layi Yusuf Crescent",
     line2: "Lekki Phase 1, Lagos, Nigeria",
   },
   offices: [
-    { city: "Lagos", line: "Plot 12, Engineering Way, Lekki Phase 1", country: "Nigeria" },
-    { city: "Abuja", line: "Suite 4B, Central Business District", country: "Nigeria" },
-    { city: "Port Harcourt", line: "24 Refinery Road, GRA Phase II", country: "Nigeria" },
+    { city: "Lagos", line: "2 Layi Yusuf Crescent, Lekki Phase 1", country: "Nigeria" },
+    // { city: "Abuja", line: "Suite 4B, Central Business District", country: "Nigeria" },
+    // { city: "Port Harcourt", line: "24 Refinery Road, GRA Phase II", country: "Nigeria" },
   ],
   social: {
     linkedin: "https://linkedin.com",

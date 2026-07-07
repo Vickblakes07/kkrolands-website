@@ -2,6 +2,7 @@ import { useRef, useState } from "react";
 import { Upload, X, Loader2 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
+import { createStorageSignedUrl, createStorageUploadIntent } from "@/lib/admin.functions";
 
 type Props = {
   value?: string | null;
@@ -22,19 +23,34 @@ export function FileUpload({ value, onChange, bucket, accept, label = "Upload fi
   async function handleFile(file: File) {
     setBusy(true);
     try {
-      const ext = file.name.split(".").pop() ?? "bin";
-      const key = `${crypto.randomUUID()}.${ext}`;
-      const path = `${bucket}/${key}`;
-      const { error: upErr } = await supabase.storage.from(bucket).upload(key, file, {
-        cacheControl: "31536000",
-        upsert: false,
-        contentType: file.type || undefined,
+      const { data: sessionData } = await supabase.auth.getSession();
+      if (!sessionData.session) {
+        throw new Error("Please sign in again before uploading.");
+      }
+
+      const intent = await createStorageUploadIntent({
+        data: { bucket, fileName: file.name, fileSize: file.size },
       });
-      if (upErr) throw upErr;
-      const { data: signed, error: signErr } = await supabase
-        .storage.from(bucket).createSignedUrl(key, expiresIn);
-      if (signErr) throw signErr;
-      onChange(signed.signedUrl, { name: file.name, size: file.size, path });
+
+      // Upload directly to the signed URL — avoids client-side bucket lookup.
+      const putRes = await fetch(intent.signedUploadUrl, {
+        method: "PUT",
+        headers: {
+          "content-type": file.type || "application/octet-stream",
+          "x-upsert": "false",
+        },
+        body: file,
+      });
+      if (!putRes.ok) {
+        const txt = await putRes.text().catch(() => "");
+        throw new Error(`Upload failed (${putRes.status}): ${txt || putRes.statusText}`);
+      }
+
+      const signed = await createStorageSignedUrl({
+        data: { bucket, key: intent.key, expiresIn },
+      });
+
+      onChange(signed.signedUrl, { name: file.name, size: file.size, path: intent.storagePath });
       toast.success("Uploaded");
     } catch (e: any) {
       toast.error(e.message ?? "Upload failed");

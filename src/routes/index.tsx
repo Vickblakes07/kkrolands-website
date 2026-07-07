@@ -15,7 +15,7 @@ import {
 import hero from "@/assets/hero-structure.jpg";
 import { Section } from "@/components/section";
 import { COMPANY, SERVICES, STATS, WHY_US, TESTIMONIALS } from "@/lib/site";
-import { listProjects, listPosts, listTeam, listTrainings } from "@/lib/content.functions";
+import { listProjects, listPosts, listTrainings } from "@/lib/content.functions";
 
 const ICONS: Record<string, any> = {
   Building2, ShieldCheck, Route: RouteIcon, Wrench, ClipboardList, HardHat, Layers, Sparkles,
@@ -23,14 +23,12 @@ const ICONS: Record<string, any> = {
 
 const projectsQO = queryOptions({ queryKey: ["projects"], queryFn: () => listProjects() });
 const postsQO = queryOptions({ queryKey: ["posts"], queryFn: () => listPosts() });
-const teamQO = queryOptions({ queryKey: ["team"], queryFn: () => listTeam() });
 const trainingsQO = queryOptions({ queryKey: ["trainings"], queryFn: () => listTrainings() });
 
 export const Route = createFileRoute("/")({
   loader: ({ context }) => {
     context.queryClient.ensureQueryData(projectsQO);
     context.queryClient.ensureQueryData(postsQO);
-    context.queryClient.ensureQueryData(teamQO);
     context.queryClient.ensureQueryData(trainingsQO);
   },
   head: () => ({
@@ -59,7 +57,6 @@ function HomePage() {
       <Stats />
       <WhyUs />
       <AcademyPreview />
-      <LeadershipPreview />
       <Testimonials />
       <LatestArticles />
       <ContactCTA />
@@ -262,25 +259,6 @@ function AcademyPreview() {
         <Link to="/training" className="inline-flex items-center gap-2 text-sm font-medium text-brand hover:underline">
           Explore the Academy <ArrowRight size={14} />
         </Link>
-      </div>
-    </Section>
-  );
-}
-
-function LeadershipPreview() {
-  const { data } = useSuspenseQuery(teamQO);
-  return (
-    <Section eyebrow="Leadership" title="Experienced engineers, accountable leaders.">
-      <div className="grid gap-8 md:grid-cols-4">
-        {data.slice(0, 4).map((m) => (
-          <div key={m.id} className="text-center">
-            {m.photo_url && (
-              <img src={m.photo_url} alt={m.name} loading="lazy" className="mx-auto h-40 w-40 rounded-full object-cover" />
-            )}
-            <h3 className="mt-4 font-display text-lg text-brand">{m.name}</h3>
-            <p className="mt-1 text-sm text-muted-foreground">{m.role}</p>
-          </div>
-        ))}
       </div>
     </Section>
   );

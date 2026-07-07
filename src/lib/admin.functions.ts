@@ -9,6 +9,56 @@ async function assertStaff(supabase: any, userId: string) {
   if (!data) throw new Error("Forbidden: staff role required");
 }
 
+const uploadIntentInput = z.object({
+  bucket: z.enum(["media", "resources"]),
+  fileName: z.string().trim().min(1).max(240),
+  fileSize: z.number().int().min(1).max(20 * 1024 * 1024),
+});
+
+export const createStorageUploadIntent = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((d) => uploadIntentInput.parse(d))
+  .handler(async ({ context, data }) => {
+    await assertStaff(context.supabase, context.userId);
+    const rawExt = data.fileName.split(".").pop() ?? "bin";
+    const ext = rawExt.toLowerCase().replace(/[^a-z0-9]/g, "") || "bin";
+    const key = `${crypto.randomUUID()}.${ext}`;
+
+    const { data: signed, error } = await context.supabase.storage
+      .from(data.bucket)
+      .createSignedUploadUrl(key);
+    if (error) throw new Error(error.message);
+
+    // signed.path is the exact path the upload token accepts.
+    const uploadPath = signed.path ?? key;
+    return {
+      key: uploadPath,
+      token: signed.token,
+      signedUploadUrl: signed.signedUrl,
+      storagePath: `${data.bucket}/${uploadPath}`,
+    };
+  });
+
+export const createStorageSignedUrl = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((d) =>
+    z
+      .object({
+        bucket: z.enum(["media", "resources"]),
+        key: z.string().trim().min(1).max(500),
+        expiresIn: z.number().int().min(60).max(60 * 60 * 24 * 365).optional(),
+      })
+      .parse(d),
+  )
+  .handler(async ({ context, data }) => {
+    await assertStaff(context.supabase, context.userId);
+    const { data: signed, error } = await context.supabase.storage
+      .from(data.bucket)
+      .createSignedUrl(data.key, data.expiresIn ?? 60 * 60 * 24 * 365);
+    if (error) throw new Error(error.message);
+    return { signedUrl: signed.signedUrl };
+  });
+
 export const adminOverview = createServerFn({ method: "GET" })
   .middleware([requireSupabaseAuth])
   .handler(async ({ context }) => {
